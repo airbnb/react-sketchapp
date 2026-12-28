@@ -26,6 +26,7 @@
 - [`TextStyles`](#textstyles)
   - [`create`](#createstyleoptionsstyles)
   - [`resolve`](#resolvestyle)
+- [`LayerStyles`](#layerstyles)
 - [`Symbols`](#symbols)
   - [`makeSymbol`](#makesymbolnode-props-document)
 
@@ -679,6 +680,32 @@ export default () => {
 ### `clear`
 
 Reset the registered styles.
+
+## LayerStyles
+
+An interface to Sketch's shared layer styles.
+
+### `create(styles, options)`
+
+Registers shared layer styles. **Call this before rendering**. A `View` whose visual styles (background, borders, shadow, opacity) exactly match a registered style is linked to it. Layout properties and border radius are ignored. Views with different borders per side or a `shadows` prop are not linked.
+
+The keys of `styles` are used as Sketch's Layer Style names. `options` are the same as for `TextStyles.create` (`document`, `clearExistingStyles`).
+
+```js
+const colors = {
+  Primary: { backgroundColor: '#FF5A5F' },
+  Secondary: { backgroundColor: '#00A699' },
+};
+
+LayerStyles.create(colors, { document: sketch.getSelectedDocument() });
+
+render(
+  <View>
+    <View style={[{ width: 100, height: 100 }, colors.Primary]} />
+  </View>,
+  sketch.getSelectedDocument().selectedPage,
+);
+```
 
 ## Symbols
 

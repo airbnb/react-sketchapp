@@ -20,3 +20,26 @@ export const INHERITABLE_FONT_STYLES = [
 
 // Only components that are allowed as children of <Text> components
 export const VALID_TEXT_CHILDREN_TYPES = ['text', 'sketch_text'];
+
+export const LAYER_STYLES = [
+  'backgroundColor',
+  'borderTopColor',
+  'borderRightColor',
+  'borderBottomColor',
+  'borderLeftColor',
+  'borderTopStyle',
+  'borderRightStyle',
+  'borderBottomStyle',
+  'borderLeftStyle',
+  'borderTopWidth',
+  'borderRightWidth',
+  'borderBottomWidth',
+  'borderLeftWidth',
+  'opacity',
+  'shadowColor',
+  'shadowInner',
+  'shadowOffset',
+  'shadowOpacity',
+  'shadowRadius',
+  'shadowSpread',
+] as const;

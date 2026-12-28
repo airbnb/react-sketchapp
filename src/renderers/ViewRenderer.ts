@@ -6,6 +6,7 @@ import { TreeNode } from '../types';
 import { createBorders } from '../jsonUtils/borders';
 import { hasAnyDefined } from '../utils/hasAnyDefined';
 import { Props } from '../components/View';
+import { LayerStyles } from '../sharedStyles/LayerStyles';
 
 const VISIBLE_STYLES = [
   'shadowColor',
@@ -102,6 +103,14 @@ export class ViewRenderer extends SketchRenderer {
     }
 
     const contents = createBorders(content, layout, style);
+
+    // per-side borders and the `shadows` prop aren't part of a shared layer style
+    if (contents.length === 1 && !props.shadows) {
+      const resolvedLayerStyle = LayerStyles.resolve(style);
+      if (resolvedLayerStyle) {
+        content.sharedStyleID = resolvedLayerStyle.sharedObjectID;
+      }
+    }
 
     layers = layers.concat(contents);
 

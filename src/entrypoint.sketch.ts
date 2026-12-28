@@ -10,6 +10,7 @@ import {
   PlatformBridge,
 } from './types';
 import { TextStyles as _TextStyles } from './sharedStyles/TextStyles';
+export { LayerStyles } from './sharedStyles/LayerStyles';
 import SketchBridge from './platformBridges/sketch';
 
 export function render(

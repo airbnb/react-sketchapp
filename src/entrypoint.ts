@@ -12,6 +12,7 @@ import {
 } from './types';
 
 import { TextStyles as _TextStyles } from './sharedStyles/TextStyles';
+export { LayerStyles } from './sharedStyles/LayerStyles';
 
 function getDefaultPlatformBridge() {
   return require('./platformBridges/macos').default;
